@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailWatch — Solana Long-Tail Due-Diligence Agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>TailWatch</h1>
+    <p class="tag">Autonomous due-diligence agent for Solana's long tail. Every number traceable to CoinGecko or Solana RPC.</p>
+  </div>
+  <div class="health" id="health">checking…</div>
+</header>
+
+<section class="panel">
+  <div class="row between">
+    <h2>Agent scout — long-tail pools now</h2>
+    <button id="refresh-scout">Re-scout</button>
+  </div>
+  <p class="muted">Trending + newest Solana pools, majors (SOL, USDC, USDT, liquid staking) excluded, ≥ $1k reserve. Click a token for its full memo.</p>
+  <div id="scout-meta" class="muted small"></div>
+  <table id="scout-table">
+    <thead><tr>
+      <th>Token</th><th>DEX</th><th>Price</th><th>Liquidity</th><th>Vol 24h</th><th>Δ 24h</th><th>Buy ratio</th><th>Feed</th><th></th>
+    </tr></thead>
+    <tbody><tr><td colspan="9" class="muted">Scouting…</td></tr></tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>Due-diligence memo</h2>
+  <form id="dd-form" class="row">
+    <input id="dd-address" placeholder="Paste any Solana token address (base58)" size="48" autocomplete="off">
+    <button type="submit">Run DD</button>
+  </form>
+  <div id="dd-out"><p class="muted">Pick a token above or paste an address. The agent checks liquidity, churn, holder concentration, mint/freeze authority, pool age and price swing — each figure sourced.</p></div>
+</section>
+
+<section class="panel">
+  <div class="row between">
+    <h2>Agent brief</h2>
+    <button id="run-brief">Generate brief</button>
+  </div>
+  <p class="muted">The autonomous loop: scout → deep-dive the deepest pools → write a grounded brief. Also runnable headless: <code>node lib/agent.mjs brief</code>.</p>
+  <pre id="brief-out" class="brief muted">Not generated yet.</pre>
+</section>
+
+<footer>
+  <p>Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a> (onchain endpoints) and Solana mainnet RPC. Holder concentration includes AMM vaults, so it is an upper bound on whale control. Automated structural screen — not financial advice.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
