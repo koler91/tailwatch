@@ -24,7 +24,7 @@ Solana launches thousands of long-tail tokens. The information a buyer needs bef
 Requires Node ≥ 20. Zero dependencies — nothing to install.
 
 ```bash
-git clone <repo-url> tailwatch
+git clone https://github.com/koler91/tailwatch.git
 cd tailwatch
 npm start            # dashboard on http://localhost:4173
 npm test             # unit + live smoke tests
